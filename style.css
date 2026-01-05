@@ -1,0 +1,886 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 10%;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.logo-accent {
+    color: #00bcd4;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #00bcd4;
+    font-size: 0.8rem;
+    font-weight: 400;
+    margin-left: 2rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00bcd4;
+}
+
+/* Hero Section */
+:root {
+    --accent-blue: #00bcd4;
+    --dark-bg: #1a1a1a;
+    --section-gap: 120px;
+}
+
+/* FIX HERO: Menggunakan min-height agar tidak nabrak di HP */
+.hero {
+    display: flex;
+    min-height: 100vh; /* Fleksibel */
+    align-items: center;
+    padding: 100px 10%;
+    position: relative;
+    overflow: hidden;
+
+ /* BAGIAN BACKGROUND PHOTO */
+    /* Ganti 'poto-kamu.jpg' dengan link atau nama file foto Anda */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('poto-kamu.jpg');
+    background-size: cover;      /* Menutup seluruh area tanpa distorsi */
+    background-position: center; /* Fokus foto di tengah */
+    background-repeat: no-repeat;
+    color: white; /* Mengubah teks menjadi putih agar kontras dengan background gelap */
+}
+
+
+/* FIX ABOUT: Jarak aman dari Hero */
+.about-section {
+    padding: var(--section-gap) 10%;
+    background-color: #ffffff;
+    position: relative;
+    z-index: 5; /* Memastikan di atas elemen background hero */
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-image,.about-text { flex: 1; }
+
+.image-wrapper img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 15px 15px 0px var(--accent-blue);
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.highlight { color: var(--accent-blue); }
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--accent-blue);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.stat-item {
+    display: inline-block;
+    padding: 10px 15px;
+    background: var(--accent-blue);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+    
+}
+
+/* MEDIA QUERY: Perbaikan Khusus Mobile */
+@media (max-width: 768px) {
+   .hero {
+        flex-direction: column;
+        padding-top: 120px;
+        height: auto; /* Mematikan 100vh jika konten penuh */
+        text-align: center;
+    }
+
+   .hero-visual {
+        margin-top: 50px;
+        order: 2;
+    }
+
+   .bg-curve {
+        display: none; /* Menghilangkan kurva yang sering nabrak di HP */
+        
+    }
+
+   .about-section {
+        padding-top: 100px; /* Jarak ekstra agar tidak menempel ke Hero */
+    }
+
+   .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+   .title {
+        font-size: 2rem;
+    }
+}
+
+
+/* Contact Info Styling */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 500;
+    transition: transform 0.3s;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+    color: #00bcd4;
+}
+
+.contact-item i {
+    color: #00bcd4;
+    font-size: 1.2rem;
+}
+
+/* Visual Section */
+.hero-visual {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+}
+
+.bg-curve {
+    position: absolute;
+    right: -10%;
+    top: 0;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(135deg, #4facfe 0%, #d9e4f5 100%);
+    border-radius: 40% 0 0 60%;
+    z-index: 2;
+}
+
+.profile-circle {
+    width: 500px;
+    height: 500px;
+    background: #1a1a1a;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.2);
+}
+
+.initials {
+    color: #fff;
+    font-size: 8rem;
+    font-weight: 700;
+    letter-spacing: -5px;
+    background: linear-gradient(45deg, #00bcd4, #6610f2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+   .name { font-size: 3.5rem; }
+   .profile-circle { width: 350px; height: 350px; }
+   .initials { font-size: 6rem; }
+}
+
+@media (max-width: 768px) {
+   .navbar { padding: 1.5rem 5%; }
+   .nav-links { display: none; }
+   .hero { flex-direction: column; padding-top: 100px; text-align: center; }
+   .greeting { justify-content: center; }
+   .hero-visual { width: 100%; justify-content: center; margin-top: 50px; }
+   .bg-curve { display: none; }
+}
+
+/* Styling Bagian Services */
+.services-section {
+    padding: 80px 10%;
+    background-color: #f8fafc;
+}
+
+.services-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #1a1a1a;
+    position: relative;
+}
+
+.services-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(45deg, #00bcd4, #6610f2);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+.service-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s ease-in-out; /* Animasi transisi */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    color: #00bcd4;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease; /* Efek ikon */
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #1e293b;
+}
+
+.service-card p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+
+/* Efek Hover Agar Menarik */
+.service-card:hover {
+    transform: translateY(-15px); /* Card mengangkat ke atas */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-color: #00bcd4;
+}
+
+.service-card:hover.service-icon {
+    transform: scale(1.2); /* Ikon membesar saat di-hover */
+}
+
+/* Responsivitas Mobile */
+@media (max-width: 768px) {
+   .services-section {
+        padding: 50px 5%;
+    }
+   .services-title {
+        font-size: 2rem;
+    }
+}
+:root {
+    --accent-cyan: #00bcd4;
+    --accent-purple: #6610f2;
+    --text-dark: #1a1a1a;
+    --text-gray: #64748b;
+    --card-bg: #ffffff;
+}
+
+.services-section {
+    padding: 100px 10% 80px;
+    background-color: #f8fafc;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 60px;
+    color: var(--text-dark);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 1px solid #e2e8f0;
+}
+
+/* Efek Hover: Kartu Terangkat & Bayangan */
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-color: var(--accent-cyan);
+}
+
+.icon-box {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+    color: white;
+    font-size: 2rem;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover.icon-box {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.service-card p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Responsivitas Mobile */
+@media (max-width: 768px) {
+   .section-title { font-size: 2rem; }
+   .services-grid { grid-template-columns: 1fr; }
+}
+:root {
+    --accent-blue: #00bcd4;
+    --dark-bg: #1a1a1a;
+    --text-muted: #64748b;
+}
+
+.portfolio-section {
+    padding: 100px 10%;
+    background-color: #ffffff;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(45deg, #00bcd4, #6610f2);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+/* Grid Layout */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* Card Styling */
+.portfolio-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid #f1f5f9;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Image Wrapper with Hover Overlay */
+.project-img {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-card:hover.project-img img {
+    transform: scale(1.1);
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 188, 212, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.portfolio-card:hover.project-overlay {
+    opacity: 1;
+}
+
+.project-overlay a {
+    color: white;
+    font-size: 2rem;
+    background: var(--dark-bg);
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* Info Section */
+.project-info {
+    padding: 25px;
+}
+
+.category {
+    color: var(--accent-blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-info h3 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+    color: #1e293b;
+}
+
+.project-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.tech-stack {
+    display: flex;
+    gap: 15px;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.tech-stack i:hover {
+    color: var(--accent-blue);
+}
+/* Reset & Variabel */
+:root {
+    --accent-blue: #00A9E0; /* Electric Blue  */
+    --text-gray: #4b5563;
+    --text-dark: #1f2937;
+    --bg-light: #f9fafb;
+    --touch-target: 44px; /* Standar aksesibilitas  */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* Layout Section */
+.contact-section {
+    max-width: 1152px; /* Setara 6xl */
+    margin: 80px auto;
+    padding: 0 24px;
+}
+
+.contact-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    background: white;
+    padding: 32px;
+    border-radius: 1.5rem; /* Setara rounded-2xl */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    align-items: center;
+}
+
+/* Sisi Kiri: Profil */
+.profile-info {
+    text-align: center;
+}
+
+.image-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.profile-photo {
+    width: 192px; /* w-48 */
+    height: 192px;
+    object-fit: cover;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: 4px solid white;
+}
+
+.status-badge {
+    position: absolute;
+    bottom: -16px;
+    right: -16px;
+    background-color: var(--accent-blue);
+    color: white;
+    padding: 12px;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px rgba(0, 169, 224, 0.3);
+}
+
+.name {
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.title {
+    font-size: 1.25rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+.description {
+    color: var(--text-gray);
+    max-width: 448px;
+    margin: 16px auto 0;
+    line-height: 1.625;
+}
+
+/* Sisi Kanan: Detail Kontak */
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 16px;
+}
+
+.links-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 0.75rem;
+    transition: background 0.2s ease;
+    min-height: var(--touch-target);
+}
+
+.link-item:not(.no-hover):hover {
+    background-color: #f9fafb;
+}
+
+.icon-wrapper {
+    background-color: #eff6ff;
+    color: var(--accent-blue);
+    padding: 12px;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect untuk icon box saat link item di-hover */
+.link-item:hover.icon-wrapper:not(.static) {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-gray);
+    font-weight: 500;
+}
+
+.value {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+/* Sosial Media Row */
+.social-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 24px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    background-color: #f3f4f6;
+    color: var(--text-gray);
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    background-color: var(--accent-blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Desktop Responsiveness */
+@media (min-width: 768px) {
+   .contact-card {
+        grid-template-columns: 1fr 1fr;
+        padding: 48px;
+    }
+
+   .profile-info {
+        text-align: left;
+    }
+
+   .profile-photo {
+        width: 256px; /* w-64 */
+        height: 256px;
+    }
+
+   .name {
+        font-size: 2.25rem; /* text-4xl */
+    }
+
+   .description {
+        margin-left: 0;
+    }
+}
+/* 1. Mencegah layar goyang ke kanan (celah putih) */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+* {
+    box-sizing: border-box; /* Memastikan padding tidak menambah lebar elemen */
+}
+
+/* 2. Pengaturan khusus untuk layar HP (Mobile) */
+@media (max-width: 768px) {
+    /* Hero Section: Teks dan Gambar menumpuk vertikal */
+   .hero {
+        flex-direction: column; /* Menumpuk ke bawah */
+        text-align: center;
+        padding: 60px 20px;
+        height: auto;
+        min-height: 100vh;
+        justify-content: center;
+    }
+
+   .hero-content {
+        order: 1; /* Teks di atas */
+        width: 100%;
+    }
+
+    /* Lingkaran "AL" yang terlalu besar diperkecil */
+   .profile-circle {
+        order: 2; /* Gambar di bawah teks */
+        width: 180px;  /* Ukuran lebih proporsional untuk HP */
+        height: 180px;
+        margin: 40px auto 0; /* Memberi jarak dari teks */
+    }
+
+   .initials {
+        font-size: 60px; /* Ukuran huruf AL diperkecil */
+    }
+
+   .hero-visual {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Menyesuaikan teks agar tidak terlalu besar di HP */
+   .name {
+        font-size: 2.5rem;
+    }
+
+   .contact-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px; /* Spacing agar mudah ditekan jari [1] */
+    }
+
+   .contact-item {
+        justify-content: center;
+        width: 100%;
+        min-height: 44px; /* Ukuran klik standar aksesibilitas [2] */
+    }
+}
+/* Pastikan kontainer utama tidak bocor keluar layar */
+.contact-container {
+    max-width: 100%;
+    overflow: hidden; /* Mencegah elemen keluar jalur */
+}
+
+/* Perbaikan untuk teks email yang panjang agar tidak memotong layar */
+.value {
+    font-size: 1rem; /* Sedikit diperkecil untuk mobile */
+    font-weight: 600;
+    word-break: break-all; /* Memaksa email panjang turun ke bawah */
+    overflow-wrap: break-word;
+}
+
+/* Memperbaiki posisi badge pada foto agar tetap menempel di sudut gambar */
+.image-wrapper {
+    position: relative;
+    display: inline-flex; /* Mengikuti lebar gambar saja */
+    margin-bottom: 24px;
+}
+
+/* Responsivitas untuk layar HP */
+@media (max-width: 768px) {
+   .name {
+        font-size: 1.75rem; /* Ukuran lebih pas untuk layar sempit */
+    }
+    
+   .contact-item {
+        padding: 12px;
+        gap: 12px;
+        min-height: 44px; /* Standar target sentuh agar tidak salah klik [2, 3] */
+    }
+
+   .icon-box {
+        padding: 10px;
+    }
+}
+/* Pengaturan transisi agar animasi JavaScript terlihat mulus */
+.service-card,.portfolio-card,.about-image,.about-text,.contact-item {
+    will-change: transform, opacity;
+}
+
+.nav-links a {
+    position: relative;
+}
+
+/* Garis bawah animasi saat menu di-hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #00bcd4;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+/* MENGAKTIFKAN SMOOTH SCROLL */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Memastikan seksi memiliki jarak agar tidak tertutup navbar saat discroll */
+section {
+    scroll-margin-top: 80px; /* Sesuaikan dengan tinggi navbar Anda */
+}
+
+/* Sisa CSS Anda di bawah ini... */
+:root {
+    --accent-blue: #00bcd4;
+    /*... */
+}
